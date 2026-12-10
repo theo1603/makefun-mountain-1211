@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#0d1117; color:#e8e3d3;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; overflow:hidden; }
+  #app { display:flex; gap:14px; height:100vh; padding:14px 16px; }
+  #left { flex:0 0 742px; display:flex; flex-direction:column; }
+  h1 { font-size:27px; margin:0 0 2px; letter-spacing:.5px; color:#ffd479; }
+  #subtitle { font-size:15px; color:#9fb4c7; margin-bottom:8px; }
+  #map { font-size:22px; line-height:1.12; letter-spacing:2px; white-space:pre;
+    background:#131a22; border:2px solid #3d5a73; border-radius:8px; padding:10px 12px; }
+  #banner { min-height:30px; font-size:18px; font-weight:bold; color:#ffb454; padding-top:7px; }
+  #log { font-size:15.5px; line-height:1.35; color:#c9d6e2; }
+  #log b { color:#ffd479; }
+  #right { flex:1; display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .box { background:#151d27; border:2px solid #33475c; border-radius:8px; padding:7px 11px; }
+  .box h2 { margin:0 0 5px; font-size:16px; letter-spacing:2px; color:#8fd0ff; }
+  #questbox { border-color:#8a6d2f; background:#1d1a12; }
+  #questbox h2 { color:#ffd479; }
+  .big { font-size:18px; font-weight:bold; line-height:1.3; }
+  .line { font-size:15px; line-height:1.32; }
+  #clue { color:#a7e8a0; }
+  #encounter { border-color:#a33; background:#221417; }
+  #encounter h2 { color:#ff9d8a; }
+  #encounter .opt { font-size:15px; line-height:1.3; }
+  #encounter .opt b { color:#ffd479; }
+  .hpbar { color:#ff7b72; letter-spacing:1px; }
+  .gearitem { font-size:15px; display:inline-block; border:1px solid #567; border-radius:5px;
+    padding:1px 7px; margin:2px 3px 2px 0; background:#1c2836; }
+  .gearitem b { color:#ffd479; }
+  .empty { color:#7d8fa3; }
+  #controls { font-size:13.5px; line-height:1.35; color:#aebfd0; }
+  #controls b { color:#e8e3d3; }
+  #credits { font-size:13.5px; color:#7d8fa3; margin-top:auto; }
+  #end { position:fixed; inset:0; background:rgba(8,10,14,.88); display:none;
+    align-items:center; justify-content:center; }
+  #endcard { width:760px; background:#151d27; border:3px solid #ffd479; border-radius:12px;
+    padding:34px 44px; text-align:center; }
+  #endcard h2 { font-size:40px; margin:0 0 10px; color:#ffd479; }
+  #endcard p { font-size:19px; line-height:1.55; margin:8px 0; }
+  #endcard .ascii { font-size:20px; line-height:1.25; color:#8fd0ff; white-space:pre; }
+  .c-player{color:#ffe45e;font-weight:bold} .c-foe{color:#ff7b72;font-weight:bold}
+  .c-telegraph{color:#ff3860;font-weight:bold} .c-gear{color:#ffd479;font-weight:bold}
+  .c-quest{color:#c792ff;font-weight:bold} .c-exit{color:#7ee787;font-weight:bold}
+  .c-danger{color:#ff9d5c;font-weight:bold} .c-wall{color:#5b7186}
+  .c-tree{color:#4f9d69} .c-water{color:#4db6e2} .c-high{color:#d8b36a}
+  .c-clue{color:#a7e8a0;font-weight:bold} .c-rubble{color:#c98a5a;font-weight:bold}
+  .c-targeted{background:#b3001b;color:#fff;font-weight:bold;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <h1>WHEN THE MOUNTAIN CALLS</h1>
+    <div id="subtitle">an ASCII roguelike · nine regions · one @ · death ends the run</div>
+    <div id="map" aria-label="ASCII map"></div>
+    <div id="banner"></div>
+    <div id="log"></div>
+  </div>
+  <div id="right">
+    <div class="box" id="questbox"></div>
+    <div class="box" id="statusbox"></div>
+    <div class="box" id="encounter"></div>
+    <div class="box" id="controls"></div>
+    <div id="credits">Credits: original ASCII art &amp; code, drawn in text — no external assets, no libraries.</div>
+  </div>
+</div>
+<div id="end"><div id="endcard"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
